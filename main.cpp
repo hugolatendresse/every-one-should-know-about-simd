@@ -2,12 +2,14 @@
  * the first 0xF or cps.size()
  */
 
+#include <numeric>
+#include <print>
 #include <stdint.h>
 #include <vector>
 
-using decoded = std::vector<uint32_t>;
+using decoded_t = std::vector<uint32_t>;
 
-size_t scalar(std::vector<uint32_t> &cps) {
+size_t scalar(decoded_t &cps) {
   size_t end = 0;
   while (end < cps.size() and cps[end] > 0xF)
     end += 1;
@@ -34,4 +36,9 @@ while (end < cps.len and cps[end] > 0xF) end += 1;
 
  */
 
-int main() { std::vector < }
+int main() {
+  decoded_t input1 = {10u, 20u, 30u};
+
+  std::iota(input1.begin(), input1.end(), 0u);
+  std::println("{}", input1);
+}
